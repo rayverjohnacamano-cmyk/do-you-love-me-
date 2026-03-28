@@ -1,0 +1,94 @@
+<!DOCTYPE html><html>
+<head>
+  <title>do you love me?💕</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      text-align:center;
+      font-family:sans-serif;
+      background:pink;
+      overflow:hidden;
+    }.heart {
+  position: fixed;
+  color: red;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(1); opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+  </style>
+</head>
+<body><h1>do you love me?🥺 💕</h1><!-- Begging GIF --><img id="beggingGif" src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyZXdrMzg1MTljaWFweDIyY3BnaWx6eXBnOWNpZXhqMDl3Mml1Mmd0NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/sPuasIp5bg4CckOwd7/giphy.gif" style="width:200px; display:block; margin:20px auto;"><button id="yes">Yes 💕</button> <button id="no">No 😞</button>
+
+<script>
+const messages = [
+  "Are you sure?",
+  "Really sure??",
+  "Are you positive?",
+  "Pookie please...",
+  "If you say no one more time I'll be sad 😢!",
+  "Im now sad..😕.",
+  "Very sad...🙁",
+  "Very very sad😞...",
+  "Awww ok...😢",
+  "Just say yes please 🥺❤️"
+];
+
+let i = 0;
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const beggingGif = document.getElementById("beggingGif");
+
+// Floating hearts generator
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+
+noBtn.onclick = function() {
+  this.innerText = messages[i];
+  i = (i + 1) % messages.length;
+
+  let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size * 1.3) + "px";
+
+  beggingGif.style.transform = "scale(1.1)";
+};
+
+yesBtn.onclick = function() {
+  document.body.innerHTML = `
+    <div style="text-align:center; background:pink; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+      <h1>YAAAY 💕</h1>
+      <p>awww🥹🤭 i love you too😘</p>
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUycTR5d2dtcWd2Z2h1cjBtaWc0Mm9qbWJubnBoOXUzcGZ1cmJ2dXF4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/3eZRwwX91t7xSaNkaE/giphy.gif" style="width:250px; margin-top:20px;">
+    </div>
+  `;
+
+  // Trigger confetti
+  confetti({
+    particleCount: 150,
+    spread: 80,
+    origin: { y: 0.6 }
+  });
+
+  // Start floating hearts
+  createHearts();
+};
+</script></body>
+</html>
